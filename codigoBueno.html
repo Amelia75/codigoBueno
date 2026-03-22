@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Percepción Robótica | Evolución de Sistemas Bioinspirados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #111217;
+            color: #eef2ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .presentation {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .slide {
+            scroll-snap-align: start;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 3rem;
+            position: relative;
+            background: linear-gradient(135deg, #0a0c15 0%, #11151f 100%);
+            border-bottom: 1px solid rgba(66, 153, 225, 0.2);
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #8B9CFF, #3B82F6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            border-left: 5px solid #3B82F6;
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #F0F4FF;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #cbd5ff;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #90cdf4;
+            border: 1px solid rgba(59,130,246,0.4);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: rgba(18, 25, 45, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59,130,246,0.25);
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+        .card:hover {
+            border-color: #3B82F6;
+            transform: translateY(-4px);
+        }
+
+        .table-compare {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(10, 15, 30, 0.7);
+            border-radius: 24px;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+        .table-compare th, .table-compare td {
+            padding: 1rem 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(59,130,246,0.3);
+        }
+        .table-compare th {
+            background: #0f172ad9;
+            font-weight: 600;
+            color: #a5f3ff;
+        }
+
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+            position: relative;
+        }
+        .timeline-item {
+            background: #0f172a;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            width: 23%;
+            border-top: 4px solid #3B82F6;
+        }
+
+        .icon-large {
+            font-size: 2.2rem;
+            color: #3B82F6;
+            margin-bottom: 0.75rem;
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            background: rgba(59,130,246,0.1);
+            padding: 1.4rem;
+            border-radius: 2rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #3B82F6;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e293b;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            z-index: 99;
+            backdrop-filter: blur(8px);
+            font-weight: 500;
+            border: 1px solid #3B82F6;
+            color: white;
+        }
+
+        /* Estilos para la sección de preguntas */
+        .questions-section {
+            background: rgba(10, 20, 35, 0.8);
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 1rem;
+        }
+        .question-card {
+            background: rgba(18, 25, 45, 0.8);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3B82F6;
+            transition: all 0.3s ease;
+        }
+        .question-card:hover {
+            background: rgba(30, 45, 70, 0.8);
+            transform: translateX(5px);
+        }
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e2e8ff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .question-text i {
+            color: #3B82F6;
+            font-size: 1.3rem;
+        }
+        .answer-area {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #0f172a;
+            border: 1px solid #2d3a5e;
+            border-radius: 16px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+        .answer-area:focus {
+            outline: none;
+            border-color: #3B82F6;
+        }
+        .submit-questions {
+            background: linear-gradient(135deg, #3B82F6, #2563eb);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1rem;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+        .submit-questions:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59,130,246,0.4);
+        }
+        .toast-message {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            z-index: 100;
+            animation: fadeInUp 0.3s ease;
+            display: none;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        @media (max-width: 800px) {
+            .slide { padding: 1.5rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.7rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .timeline-item { width: 100%; margin-bottom: 1rem; }
+        }
+        button.nav-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #1e293b;
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 99;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+            margin-right: 8px;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s;
+        }
+        button.nav-btn:hover {
+            background: #2d3a5e;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation" id="presentationContainer">
+    <!-- SLIDE 1: PORTADA -->
+    <div class="slide">
+        <div class="container" style="text-align: center;">
+            <span class="badge"><i class="fas fa-robot"></i> Robótica avanzada · 2026</span>
+            <h1 style="margin-top: 1rem;">EVOLUCIÓN DE LOS SISTEMAS<br>DE PERCEPCIÓN PARA ROBÓTICA EN ENTORNOS NO ESTRUCTURADOS</h1>
+            <p style="font-size: 1.3rem; margin: 1rem 0 0.5rem; color: #bfd9ff;"></p>
+            <div style="margin-top: 3rem;">
+                <p><i class="fas fa-user-graduate"></i> Yaiza Montoro Consuegra y Miriam Victoria Linares</p>
+                <p><i class="fas fa-university"></i> Universidad de Alicante</p>
+            </div>
+            <div style="margin-top: 3rem;">
+                <i class="fas fa-chevron-down" style="opacity: 0.6; animation: bounce 1.5s infinite;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: INTRODUCCIÓN -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-door-open"></i> Introducción</h2>
+            <div class="quote" style="margin-bottom: 1.5rem;">
+                <i class="fas fa-quote-left"></i> La robótica móvil enfrenta uno de sus mayores desafíos: operar de forma autónoma en entornos no estructurados, donde la variabilidad, la incertidumbre y la falta de modelos precisos exigen una percepción rica y adaptable.
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-chart-line icon-large"></i>
+                    <h3>Contexto y motivación</h3>
+                    <p>Los entornos no estructurados presentan variabilidad constante, exigiendo sistemas de percepción adaptables y robustos que puedan operar sin modelos predefinidos.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-lightbulb icon-large"></i>
+                    <h3>Inspiración biológica</h3>
+                    <p>La naturaleza ofrece soluciones millonarias de evolución: la piel humana como modelo de sensibilidad, adaptación y resiliencia.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-microchip icon-large"></i>
+                    <h3>Objetivos del estudio</h3>
+                    <p>Analizar la evolución tecnológica desde sensores rígidos hasta sistemas bioinspirados con inteligencia integrada.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-pie icon-large"></i>
+                    <h3>Estructura de la presentación</h3>
+                    <p>Fundamentos biológicos, mecanismos de transducción, evolución histórica, retos y perspectivas futuras.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: FUNDAMENTOS - MODELO BIOLÓGICO -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-hand-holding-heart"></i> Modelo biológico: la piel humana</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <i class="fas fa-bolt"></i> <strong>Mecanorreceptores</strong>
+                    <p><strong>Corpúsculos de Meissner (FA-I)</strong> → adaptación rápida<br>
+                    <strong>Discos de Merkel (SA-I)</strong> → adaptación lenta, alta resolución espacial</p>
+                    <p>Transducción: estímulos físicos → señales eléctricas → sistema nervioso</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-simple"></i> <strong>Especialización sensorial</strong>
+                    <p>La tecnología moderna imita esta especialización mediante diversos mecanismos de transducción: piezoeléctricos, capacitivos, triboeléctricos, piezoiónicos.</p>
+                </div>
+            </div>
+            <div class="quote">
+                <i class="fas fa-quote-left"></i> La piel humana es una red integrada de receptores que transmiten información táctil y térmica, el modelo definitivo para la robótica perceptiva.
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: MECANISMOS DE TRANSDUCCIÓN -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-sliders-h"></i> Mecanismos de transducción</h2>
+            <table class="table-compare">
+                <thead>
+                    <tr><th>Tipo</th><th>Principio</th><th>Ventaja principal</th><th>Limitación</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Piezorresistivo</td><td>Variación R por deformación</td><td>Fácil integración</td><td>Histéresis pronunciada</td></tr>
+                    <tr><td>Capacitivo</td><td>Cambio distancia entre electrodos</td><td>Alta sensibilidad</td><td>Ruido eléctrico</td></tr>
+                    <tr><td>Piezoeléctrico</td><td>Señal ∝ tasa de deformación</td><td>Respuesta dinámica</td><td>No mide estímulos estáticos</td></tr>
+                    <tr><td>Triboeléctrico</td><td>Nanogeneradores por contacto</td><td>Autoalimentación</td><td>Señal inestable</td></tr>
+                    <tr><td>Piezoiónico</td><td>Movimiento de iones en hidrogeles</td><td>Alta biofidelidad</td><td>Respuesta lenta</td></tr>
+                </tbody>
+            </table>
+            <p class="badge" style="margin-top: 1rem;">✅ Conclusión: sensores híbridos multimodales para dominar todos los escenarios.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: EVOLUCIÓN 1970-1990 -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-tree"></i> Raíces: imaginación cultural (1970–1990)</h2>
+            <div class="timeline">
+                <div class="timeline-item"><i class="fas fa-film"></i> 1971-84<br>Cyborg, Terminator, Star Wars inspiran prótesis sensoriales</div>
+                <div class="timeline-item"><i class="fas fa-hand-peace"></i> 1974<br>Clippinger: mano protésica con retroalimentación</div>
+                <div class="timeline-item"><i class="fas fa-thermometer-half"></i> 1985<br>General Electric: primera piel sensible (resolución 5 cm)</div>
+                <div class="timeline-item"><i class="fas fa-microchip"></i> 1990s<br>Fundamentos de transducción sólida</div>
+            </div>
+            <div class="card"><i class="fas fa-quote-right"></i> “La ficción estableció el objetivo: replicar la percepción táctil humana en robots y prótesis”</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: ELECTRÓNICA FLEXIBLE 2000-2010 -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-mobile-alt"></i> Electrónica flexible & matriz activa (2000–2010)</h2>
+            <div class="grid-2">
+                <div class="card">🔹 <strong>2000</strong> Crone: circuitos orgánicos a gran escala</div>
+                <div class="card">🔹 <strong>2004</strong> Someya: matriz flexible con OFETs</div>
+                <div class="card">🔹 <strong>2008</strong> Rogers: silicio monocristalino en serpentina (elástico)</div>
+                <div class="card">🔹 <strong>2010</strong> Mannsfeld & Bao: microestructuración dieléctrica → sensibilidad extrema</div>
+            </div>
+            <div class="quote"><i class="fas fa-waveform"></i> Hito: materiales frágiles se vuelven estirables, nacen las pieles electrónicas.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: AUTORREPARACIÓN Y RESILIENCIA 2011-2018 -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-heartbeat"></i> Resiliencia & autorreparación (2011–2018)</h2>
+            <div class="grid-3">
+                <div class="card"><i class="fas fa-band-aid"></i> <strong>2012: Tee et al.</strong><br>Conductor autorreparable que recupera función mecánica y eléctrica tras daño.</div>
+                <div class="card"><i class="fas fa-water"></i> <strong>2014: Sun & Suo</strong><br>Piel iónica: hidrogeles conductores ultraestirables con transparencia óptica.</div>
+                <div class="card"><i class="fas fa-cube"></i> <strong>2018: Truby & Lewis</strong><br>Impresión 3D embebida para crear estructuras blandas con sensores integrados.</div>
+            </div>
+            <div class="quote"><i class="fas fa-waveform"></i> Electrónica bioabsorbible y pieles que imitan la regeneración biológica. Convergencia entre materiales autorreparables y sistemas sensoriales resilientes.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: ROBÓTICA BLANDA Y PROPIOCEPCIÓN -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-robot"></i> Robótica blanda & propiocepción</h2>
+            <p>Los robots blandos tienen infinitos grados de libertad → imposible usar modelos cinemáticos clásicos.</p>
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div class="card"><strong>Sensorización distribuida</strong><br>Estimación de curvatura, deformación interna, fuerzas de contacto.</div>
+                <div class="card"><strong>Machine learning + compensación</strong><br>Modelo APL para histéresis, filtros de Kalman, señales no lineales.</div>
+            </div>
+            <div class="quote"><i class="fas fa-stethoscope"></i> Aplicaciones críticas: cirugía mínimamente invasiva, manipulación de objetos deformables.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: CALIBRACIÓN, RUIDO Y FIABILIDAD -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-chart-line"></i> Calibración, ruido y fiabilidad</h2>
+            <p>Dispositivos blandos → alta sensibilidad a perturbaciones externas: temperatura, humedad, interferencias.</p>
+            <div class="grid-2">
+                <div class="card"><i class="fas fa-waveform"></i> <strong>Tipos de ruido:</strong> eléctrico, mecánico, deriva temporal (polímeros e hidrogeles).</div>
+                <div class="card"><i class="fas fa-tachometer-alt"></i> <strong>Estrategias:</strong> calibración estática/dinámica + filtros de Kalman + suavizado adaptativo.</div>
+            </div>
+            <p class="badge">🔧 Mejora relación señal-ruido para entornos reales no estructurados</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: IA Y PROCESAMIENTO NEUROMÓRFICO -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-microchip"></i> Era IA: Procesamiento neuromórfico</h2>
+            <div class="grid-2">
+                <div class="card"><i class="fas fa-charging-station"></i> <strong>Spike trains</strong> → eficiencia energética similar al cerebro.</div>
+                <div class="card"><i class="fas fa-chart-simple"></i> <strong>Algoritmos:</strong> SVM, KNN, CNN con precisión >98% en clasificación de textura y dureza.</div>
+            </div>
+            <div class="quote"><i class="fas fa-eye"></i> Aprendizaje visuo-táctil y fusión ultrasónico + táctil + visual → representaciones completas del entorno.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: FUSIÓN SENSORIAL E INTELIGENCIA MULTIMODAL -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-microphone-alt"></i> Fusión sensorial & inteligencia multimodal</h2>
+            <div class="grid-3">
+                <div class="card"><i class="fas fa-hand-rock"></i> <strong>Táctil + visual</strong><br>Inferir propiedades físicas de objetos: textura, rigidez, peso.</div>
+                <div class="card"><i class="fas fa-ruler-combined"></i> <strong>Ultrasónico + presión</strong><br>Mapeo 3D de objetos y detección de geometrías complejas.</div>
+                <div class="card"><i class="fas fa-temperature-high"></i> <strong>Háptica + térmica</strong><br>Interacción humano-robot más natural y emocionalmente inteligente.</div>
+            </div>
+            <div class="quote"><i class="fas fa-quote-left"></i> Convergencia sensorial que acerca los sistemas artificiales a los organismos biológicos. La integración multimodal permite una percepción holística del entorno.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: INTERACCIÓN HUMANO-ROBOT -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-handshake"></i> Interacción Humano-Robot (HRI)</h2>
+            <div class="grid-2">
+                <div class="card"><i class="fas fa-procedures"></i> <strong>Prótesis avanzadas</strong><br>Retroalimentación sensorial para restaurar el sentido del tacto en amputados.</div>
+                <div class="card"><i class="fas fa-industry"></i> <strong>Cobots industriales</strong><br>Seguridad adaptativa mediante detección de presencia humana.</div>
+                <div class="card"><i class="fas fa-gamepad"></i> <strong>Teleoperación háptica</strong><br>Feedback táctil realista para cirugía remota y manipulación de materiales peligrosos.</div>
+                <div class="card"><i class="fas fa-heart"></i> <strong>Percepción háptica avanzada</strong><br>Detección de textura, rigidez, temperatura y vibración para interacción natural.</div>
+            </div>
+            <div class="quote">Los sensores táctiles no solo detectan contacto, también estiman textura, rigidez y temperatura, acercando la robótica a la experiencia sensorial humana.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: RETOS ABIERTOS -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-exclamation-triangle"></i> Retos abiertos</h2>
+            <div class="grid-2">
+                <div class="card"><strong>🔁 Fatiga de materiales</strong> – degradación tras ciclos repetidos de deformación.</div>
+                <div class="card"><strong>🔋 Suministro energético</strong> – mejorar estabilidad de TENG y sistemas autónomos.</div>
+                <div class="card"><strong>🏭 Escalabilidad</strong> – producción masiva de sistemas multifuncionales de bajo costo.</div>
+                <div class="card"><strong>🧠 Edge AI</strong> – procesamiento en tiempo real de grandes volúmenes de datos.</div>
+                <div class="card"><strong>🌦️ Robustez ambiental</strong> – interferencias electromagnéticas y cambios térmicos extremos.</div>
+                <div class="card"><strong>📊 Estandarización</strong> – falta de métricas unificadas para evaluar rendimiento sensorial.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: LÍNEAS FUTURAS -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-rocket"></i> Líneas futuras de investigación</h2>
+            <div class="timeline">
+                <div class="timeline-item"><i class="fas fa-drafting-compass"></i> Materiales auto-reparables más duraderos</div>
+                <div class="timeline-item"><i class="fas fa-battery-full"></i> Sistemas autoalimentados estables</div>
+                <div class="timeline-item"><i class="fas fa-microchip"></i> Arquitecturas neuromórficas completamente autónomas</div>
+                <div class="timeline-item"><i class="fas fa-chart-network"></i> Percepción multimodal integrada + IA en el borde</div>
+            </div>
+            <div class="quote">Se espera que en la próxima década los sistemas sensoriales bioinspirados igualen la resiliencia de la piel humana.</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: CONCLUSIONES -->
+    <div class="slide">
+        <div class="container">
+            <h2><i class="fas fa-check-circle"></i> Conclusiones</h2>
+            <div class="card" style="text-align:center;">
+                <i class="fas fa-flask" style="font-size: 2.5rem;"></i>
+                <p style="margin: 1rem 0;">Convergencia entre ciencia de materiales, electrónica flexible e inteligencia artificial.<br>
+                Sensores inteligentes dotan a los robots de percepción rica, adaptable y robusta en entornos no estructurados.<br>
+                La evolución continúa hacia sistemas completamente autónomos con procesamiento neuromórfico y autorreparación.</p>
+                <span class="badge">Del sensor al sistema inteligente</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: CIERRE Y AGRADECIMIENTOS -->
+    <div class="slide">
+        <div class="container" style="text-align: center;">
+            <i class="fas fa-chalkboard-teacher" style="font-size: 3rem; color: #3B82F6; margin-bottom: 1rem;"></i>
+            <h2>¡Gracias por su atención!</h2>
+            <div style="margin: 2rem 0;">
+                <p style="font-size: 1.2rem;">Yaiza Montoro Consuegra · Miriam Victoria Linares</p>
+                <p>Universidad de Alicante</p>
+            </div>
+            <div class="badge" style="margin-top: 2rem;">
+                <i class="fas fa-comments"></i> ¿Preguntas? 
+            </div>
+            <div style="margin-top: 2rem;">
+                <i class="fas fa-chevron-up" style="opacity: 0.5;"></i>
+                <p style="font-size: 0.8rem;">Navega con los botones inferiores o scroll</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="progress-bar" id="slideCounter"></div>
+<button class="nav-btn" id="prevSlide"><i class="fas fa-arrow-left"></i> Anterior</button>
+<button class="nav-btn" id="nextSlide" style="left: 120px;">Siguiente <i class="fas fa-arrow-right"></i></button>
+
+<div id="toastMsg" class="toast-message"></div>
+
+<script>
+    const container = document.getElementById('presentationContainer');
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 0;
+
+    function updateCounter() {
+        const counter = document.getElementById('slideCounter');
+        if(counter) counter.innerText = `${currentIndex+1} / ${slides.length}`;
+    }
+
+    function scrollToSlide(index) {
+        if(index < 0) index = 0;
+        if(index >= slides.length) index = slides.length - 1;
+        currentIndex = index;
+        slides[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateCounter();
+    }
+
+    // Detectar scroll para actualizar índice actual
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                const index = Array.from(slides).indexOf(entry.target);
+                if(index !== -1) {
+                    currentIndex = index;
+                    updateCounter();
+                }
+            }
+        });
+    }, { threshold: 0.5 });
+
+    slides.forEach(slide => observer.observe(slide));
+
+    document.getElementById('prevSlide').addEventListener('click', () => scrollToSlide(currentIndex - 1));
+    document.getElementById('nextSlide').addEventListener('click', () => scrollToSlide(currentIndex + 1));
+
+    updateCounter();
+</script>
+</body>
+</html>
